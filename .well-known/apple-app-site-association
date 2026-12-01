@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "5SJWT8FT8V.com.chouettegames.pixelville"
+        ],
+        "components": [
+          {
+            "/": "/pixelville/",
+            "#": "?*",
+            "comment": "Pixelville : l'invitation d'une fresque, https://fibodefrance.github.io/pixelville/#<code>"
+          }
+        ]
+      }
+    ]
+  }
+}
