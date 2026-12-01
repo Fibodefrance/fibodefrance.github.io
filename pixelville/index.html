@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixelville</title>
+<meta name="description" content="Pixelville: a pixel mural painted together, a few dots each, every day.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icone.png">
+<!-- La page du lien d'invitation de Pixelville : https://fibodefrance.github.io/pixelville/#<code>.
+     Aucun cookie, aucune mesure, rien chargé chez un tiers (règle du site du studio). -->
+<style>
+@font-face { font-family: "Jersey 15"; src: url("jersey15.ttf") format("truetype"); font-display: swap; }
+:root {
+  --nuit: #1d1214; --nuit2: #2a1d1a; --creme: #fff4dc; --or: #f7ab51; --brique: #8a3b22;
+  --texte: #3a2620; --doux: #7a5a4c;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--nuit); color: var(--creme);
+  font-family: "Jersey 15", system-ui, -apple-system, "Hiragino Sans", "PingFang TC", "Apple SD Gothic Neo", "Noto Sans CJK", sans-serif;
+  font-size: 22px; line-height: 1.25; letter-spacing: .02em;
+  min-height: 100vh; display: flex; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+main { width: 100%; max-width: 440px; }
+.tete { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
+.tete img { width: 48px; height: 48px; border-radius: 11px; image-rendering: pixelated; }
+.tete b { font-size: 34px; font-weight: normal; color: var(--or); }
+.mur { position: relative; border: 4px solid var(--brique); border-radius: 6px; overflow: hidden; background: var(--nuit2); }
+.mur img.fond { display: block; width: 100%; aspect-ratio: 192 / 200; object-fit: cover; object-position: top; image-rendering: pixelated; }
+h1 { font-size: 38px; font-weight: normal; margin: 18px 0 6px; color: var(--creme); line-height: 1.05; }
+p.intro { margin: 0 0 16px; color: #f3dcc0; }
+.carte { background: var(--creme); color: var(--texte); border-radius: 8px; padding: 16px; }
+.carte .etiquette { color: var(--doux); font-size: 20px; }
+.code { font-size: 46px; color: var(--texte); letter-spacing: .08em; margin: 2px 0 12px; word-break: break-all; }
+button, a.bouton {
+  display: block; width: 100%; text-align: center; font: inherit; font-size: 26px; cursor: pointer;
+  border: 0; border-radius: 6px; padding: 12px 14px; text-decoration: none;
+}
+button { background: var(--or); color: var(--nuit); box-shadow: 0 4px 0 #b86f2a; }
+button:active { transform: translateY(2px); box-shadow: 0 2px 0 #b86f2a; }
+button:focus-visible, a.bouton:focus-visible { outline: 3px solid var(--creme); outline-offset: 3px; }
+ol { margin: 16px 0 0; padding-left: 26px; color: var(--texte); }
+ol li { margin: 6px 0; }
+.magasins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 0; }
+a.bouton { background: var(--brique); color: var(--creme); font-size: 22px; padding: 12px 8px; }
+a.ouvrir { background: var(--or); color: var(--nuit); font-size: 30px; padding: 14px; box-shadow: 0 4px 0 #b86f2a; margin: 2px 0 4px; }
+a.ouvrir:active { transform: translateY(2px); box-shadow: 0 2px 0 #b86f2a; }
+.carte .magasins { margin-top: 12px; }
+.ou { border-top: 2px dashed #e3cfae; margin-top: 18px; padding-top: 14px; }
+.ou button { background: #f1dfbf; color: var(--texte); box-shadow: 0 4px 0 #d6bd94; font-size: 22px; }
+.ou .code { font-size: 38px; margin-bottom: 10px; }
+body:not(.mobile) .telephone { display: none; }
+body.mobile .ordinateur { display: none; }
+body.ios .magasin-android, body.android .magasin-ios { display: none; }
+body.ios .magasins, body.android .magasins { grid-template-columns: 1fr; }
+.sanscode { display: none; }
+body.sans .aveccode { display: none; }
+body.sans .sanscode { display: block; }
+footer { margin-top: 22px; font-size: 18px; color: #b89a86; text-align: center; }
+footer a { color: #d8bca6; }
+:lang(ja) body, :lang(ko) body, :lang(zh-Hant) body { letter-spacing: 0; font-size: 18px; }
+:lang(ja) h1, :lang(ko) h1, :lang(zh-Hant) h1 { font-size: 28px; }
+:lang(ja) button, :lang(ko) button, :lang(zh-Hant) button { font-size: 21px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tete"><img src="icone.png" alt=""><b>Pixelville</b></div>
+  <div class="mur"><img class="fond" src="mur.png" alt=""></div>
+
+  <h1 data-t="titre">You're invited to paint!</h1>
+  <p class="intro" data-t="intro">A pixel mural painted together: a few dots each, every day.</p>
+
+  <div class="carte aveccode">
+    <a class="bouton ouvrir telephone" id="ouvrir" href="#" data-t="ouvrir">Open the mural</a>
+    <ol class="telephone">
+      <li data-t="e1">No game yet? Install Pixelville. It's free.</li>
+      <li data-t="e2">Come back here and tap “Open the mural”.</li>
+    </ol>
+    <ol class="ordinateur">
+      <li data-t="p1">Pixelville is played on a phone: install it there. It's free.</li>
+      <li data-t="p2">Tap “Join with a code” and enter the code below.</li>
+    </ol>
+    <div class="magasins">
+      <a class="bouton magasin-ios" href="https://apps.apple.com/app/id6840519093">App Store</a>
+      <a class="bouton magasin-android" href="https://play.google.com/store/apps/details?id=com.chouettegames.pixelville">Google Play</a>
+    </div>
+    <div class="ou">
+      <div class="etiquette" data-t="etiquette">Or, in the game, “Join with a code”:</div>
+      <div class="code" id="code"></div>
+      <button id="copier" type="button" data-t="copier">Copy the code</button>
+    </div>
+  </div>
+  <div class="carte sanscode"><span data-t="sans">This link has no mural code. Ask whoever invited you to send it again.</span>
+    <div class="magasins">
+      <a class="bouton magasin-ios" href="https://apps.apple.com/app/id6840519093">App Store</a>
+      <a class="bouton magasin-android" href="https://play.google.com/store/apps/details?id=com.chouettegames.pixelville">Google Play</a>
+    </div>
+  </div>
+
+  <footer>
+    <span data-t="pied">Free for guests. No ads.</span><br>
+    Chouette Games · <a href="privacy.html" id="confid" data-t="confid">Privacy</a>
+  </footer>
+</main>
+<script>
+(function () {
+  // Les textes : français, anglais et les 6 autres langues du jeu (traductions de Claude, à faire relire).
+  var T = {
+    fr: { titre: "Tu es invité à peindre\u00a0!", intro: "Une fresque en pixels, peinte à plusieurs\u00a0: quelques points chacun, chaque jour.",
+      ouvrir: "Ouvrir la fresque", e1: "Pas encore le jeu\u00a0? Installe Pixelville. C'est gratuit.",
+      e2: "Reviens ici et touche\u00a0«\u00a0Ouvrir la fresque\u00a0».",
+      p1: "Pixelville se joue sur téléphone\u00a0: installe-le dessus. C'est gratuit.", p2: "Touche\u00a0«\u00a0Entrer avec un code\u00a0» et entre le code ci-dessous.",
+      etiquette: "Ou, dans le jeu, «\u00a0Entrer avec un code\u00a0»\u00a0:", copier: "Copier le code", copie: "Copié\u00a0!",
+      sans: "Ce lien n'a pas de code de fresque. Demande à celui qui t'invite de te le renvoyer.",
+      pied: "Gratuit pour les invités. Aucune pub.", confid: "Confidentialité" },
+    en: { titre: "You're invited to paint!", intro: "A pixel mural painted together: a few dots each, every day.",
+      ouvrir: "Open the mural", e1: "No game yet? Install Pixelville. It's free.",
+      e2: "Come back here and tap “Open the mural”.",
+      p1: "Pixelville is played on a phone: install it there. It's free.", p2: "Tap “Join with a code” and enter the code below.",
+      etiquette: "Or, in the game, “Join with a code”:", copier: "Copy the code", copie: "Copied!",
+      sans: "This link has no mural code. Ask whoever invited you to send it again.",
+      pied: "Free for guests. No ads.", confid: "Privacy" },
+    de: { titre: "Du bist zum Malen eingeladen!", intro: "Ein Pixel-Wandbild, gemeinsam gemalt: jeden Tag ein paar Punkte pro Person.",
+      ouvrir: "Wandbild öffnen", e1: "Noch kein Spiel? Installiere Pixelville. Es ist kostenlos.",
+      e2: "Komm hierher zurück und tippe auf „Wandbild öffnen“.",
+      p1: "Pixelville spielt man auf dem Handy: installiere es dort. Es ist kostenlos.", p2: "Tippe auf „Mit Code beitreten“ und gib den Code unten ein.",
+      etiquette: "Oder im Spiel „Mit Code beitreten“:", copier: "Code kopieren", copie: "Kopiert!",
+      sans: "Dieser Link hat keinen Code. Bitte die Person, die dich eingeladen hat, ihn noch einmal zu schicken.",
+      pied: "Kostenlos für Gäste. Keine Werbung.", confid: "Datenschutz" },
+    es: { titre: "¡Te invitan a pintar!", intro: "Un mural de píxeles pintado entre varios: unos pocos puntos cada uno, cada día.",
+      ouvrir: "Abrir el mural", e1: "¿Aún no tienes el juego? Instala Pixelville. Es gratis.",
+      e2: "Vuelve aquí y toca «Abrir el mural».",
+      p1: "Pixelville se juega en el móvil: instálalo ahí. Es gratis.", p2: "Toca «Unirse con un código» y escribe el código de abajo.",
+      etiquette: "O, en el juego, «Unirse con un código»:", copier: "Copiar el código", copie: "¡Copiado!",
+      sans: "Este enlace no tiene código de mural. Pide a quien te invitó que te lo vuelva a enviar.",
+      pied: "Gratis para los invitados. Sin anuncios.", confid: "Privacidad" },
+    pt: { titre: "Você foi convidado para pintar!", intro: "Um mural de pixels pintado em grupo: alguns pontos por pessoa, todo dia.",
+      ouvrir: "Abrir o mural", e1: "Ainda não tem o jogo? Instale o Pixelville. É grátis.",
+      e2: "Volte aqui e toque em “Abrir o mural”.",
+      p1: "O Pixelville é jogado no celular: instale lá. É grátis.", p2: "Toque em “Entrar com um código” e digite o código abaixo.",
+      etiquette: "Ou, no jogo, “Entrar com um código”:", copier: "Copiar o código", copie: "Copiado!",
+      sans: "Este link não tem código de mural. Peça para quem convidou você enviar de novo.",
+      pied: "Grátis para convidados. Sem anúncios.", confid: "Privacidade" },
+    ja: { titre: "お絵かきに招待されました！", intro: "みんなで描くピクセルの壁画。毎日、ひとり数ドットずつ。",
+      ouvrir: "壁画をひらく", e1: "まだゲームがない？Pixelville をインストール（無料）。",
+      e2: "ここに戻って「壁画をひらく」をタップ。",
+      p1: "Pixelville はスマホで遊ぶゲーム。スマホにインストールしてね（無料）。", p2: "「コードで参加」をタップして、下のコードを入力。",
+      etiquette: "または、ゲームで「コードで参加」：", copier: "コードをコピー", copie: "コピーしました！",
+      sans: "このリンクにはコードがありません。招待してくれた人にもう一度送ってもらってください。",
+      pied: "招待された人は無料。広告なし。", confid: "プライバシー" },
+    zh: { titre: "你被邀請一起畫畫！", intro: "大家一起畫的像素壁畫：每人每天畫幾個點。",
+      ouvrir: "打開壁畫", e1: "還沒有遊戲？安裝 Pixelville，免費。",
+      e2: "回到這裡，點「打開壁畫」。",
+      p1: "Pixelville 在手機上玩：請裝在手機上，免費。", p2: "點「用代碼加入」，輸入下面的代碼。",
+      etiquette: "或在遊戲裡點「用代碼加入」：", copier: "複製代碼", copie: "已複製！",
+      sans: "這個連結沒有壁畫代碼。請邀請你的人再傳一次。",
+      pied: "受邀者免費。沒有廣告。", confid: "隱私權" },
+    ko: { titre: "함께 그리자는 초대를 받았어요!", intro: "여럿이 함께 그리는 픽셀 벽화. 매일 한 사람이 몇 점씩.",
+      ouvrir: "벽화 열기", e1: "아직 게임이 없나요? Pixelville을 설치하세요. 무료예요.",
+      e2: "여기로 돌아와 「벽화 열기」를 누르세요.",
+      p1: "Pixelville은 휴대폰으로 하는 게임이에요. 휴대폰에 설치하세요. 무료예요.", p2: "「코드로 참여」를 누르고 아래 코드를 입력하세요.",
+      etiquette: "또는 게임에서 「코드로 참여」:", copier: "코드 복사", copie: "복사했어요!",
+      sans: "이 링크에는 벽화 코드가 없어요. 초대한 사람에게 다시 보내 달라고 하세요.",
+      pied: "초대받은 사람은 무료. 광고 없음.", confid: "개인정보" }
+  };
+  var LANG = { fr: "fr", en: "en", de: "de", es: "es", pt: "pt-BR", ja: "ja", zh: "zh-Hant", ko: "ko" };
+  var choix = "en";
+  var demandees = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+  for (var i = 0; i < demandees.length; i++) {
+    var l = String(demandees[i]).toLowerCase().split("-")[0];
+    if (T[l]) { choix = l; break; }
+  }
+  var t = T[choix];
+  document.documentElement.lang = LANG[choix];
+  var noeuds = document.querySelectorAll("[data-t]");
+  for (var j = 0; j < noeuds.length; j++) { var k = noeuds[j].getAttribute("data-t"); if (t[k]) noeuds[j].textContent = t[k]; }
+  if (choix === "fr") document.getElementById("confid").href = "confidentialite.html";
+
+  // Le code : 10 signes de « abcdefghijkmnpqrstuvwxyz23456789 » après le # (rien n'est envoyé au site).
+  var brut = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/[^a-z0-9]/g, "");
+  var bon = /^[abcdefghijkmnpqrstuvwxyz23456789]{10}$/.test(brut);
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  if (!bon) { document.body.className = "sans" + (ios ? " ios" : android ? " android" : ""); return; }
+  var lisible = brut.slice(0, 5) + "-" + brut.slice(5);
+  document.getElementById("code").textContent = lisible;
+
+  // « Ouvrir la fresque » : le jeu par pixelville://fresque/<code> (Safari n'ouvre jamais l'appli
+  // par un lien de son propre site ; le jeu le lit : scripts/liens.gd). Sur Android, intent:// mène
+  // au Play Store si le jeu manque. Sur ordinateur, le bouton se cache : on y lit le code.
+  var ouvrir = document.getElementById("ouvrir");
+  if (ios) {
+    ouvrir.href = "pixelville://fresque/" + brut;
+  } else if (android) {
+    ouvrir.href = "intent://fresque/" + brut + "#Intent;scheme=pixelville;package=com.chouettegames.pixelville;S.browser_fallback_url="
+      + encodeURIComponent("https://play.google.com/store/apps/details?id=com.chouettegames.pixelville") + ";end";
+  }
+  // Sur téléphone, seul le magasin du téléphone.
+  if (ios || android) document.body.className = "mobile " + (ios ? "ios" : "android");
+  var bouton = document.getElementById("copier");
+  bouton.addEventListener("click", function () {
+    function fait() { bouton.textContent = t.copie; setTimeout(function () { bouton.textContent = t.copier; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lisible).then(fait, secours);
+    } else { secours(); }
+    function secours() {
+      var zone = document.createElement("textarea");
+      zone.value = lisible; zone.setAttribute("readonly", ""); zone.style.position = "absolute"; zone.style.left = "-9999px";
+      document.body.appendChild(zone); zone.select();
+      try { document.execCommand("copy"); fait(); } catch (e) {}
+      document.body.removeChild(zone);
+    }
+  });
+})();
+</script>
+</body>
+</html>

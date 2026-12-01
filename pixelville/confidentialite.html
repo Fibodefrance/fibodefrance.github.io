@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité · Pixelville</title>
+<link rel="icon" href="icone.png">
+<!-- Aucun cookie, aucune mesure, rien chargé chez un tiers (règle du site du studio). -->
+<style>
+@font-face { font-family: "Jersey 15"; src: url("jersey15.ttf") format("truetype"); font-display: swap; }
+:root { --nuit: #1d1214; --creme: #fff4dc; --or: #f7ab51; --brique: #8a3b22; --texte: #3a2620; --doux: #7a5a4c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--nuit); color: var(--texte); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header { padding: 18px 16px 8px; text-align: center; }
+header a { color: var(--or); text-decoration: none; font: 34px "Jersey 15", sans-serif; display: inline-flex; align-items: center; gap: 10px; }
+header img { width: 40px; height: 40px; border-radius: 9px; image-rendering: pixelated; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 40px; }
+article { background: var(--creme); border-radius: 10px; padding: 6px 22px 22px; }
+h1 { color: var(--brique); font-size: 1.7em; line-height: 1.2; }
+h2 { color: var(--brique); border-bottom: 2px solid var(--or); padding-bottom: 4px; margin-top: 1.6em; }
+a { color: var(--brique); }
+table { border-collapse: collapse; width: 100%; font-size: .92em; display: block; overflow-x: auto; }
+th, td { border: 1px solid #e3cdb0; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #f3e0c2; }
+.brouillon { background: #b3261e; color: #fff; text-align: center; padding: 8px; font-weight: 700; }
+footer { text-align: center; font-size: .85em; color: #b89a86; padding: 16px; }
+footer a { color: #d8bca6; }
+</style>
+</head>
+<body>
+<div class="brouillon">BROUILLON : à publier avec la page d'invitation (accord de David)</div>
+<header><a href="./"><img src="icone.png" alt="">Pixelville</a></header>
+<main><article>
+<h1>Politique de confidentialité</h1>
+<p>Applicable au jeu <b>Pixelville</b> sur iPhone, iPad et Android, toutes versions. Dernière mise à jour : 29 novembre 2026.</p>
+
+<h2>En bref</h2>
+<p>Pixelville n'a ni compte, ni adresse e-mail, ni texte libre, ni publicité, ni outil de mesure d'une autre entreprise. Votre nom de peintre est fait de deux mots pris dans une liste du jeu (« Hérisson sage »). Les fresques que vous peignez avec vos invités sont gardées sur notre serveur pour que tout le monde voie les mêmes points. Rien n'est vendu.</p>
+
+<h2>Ce que le jeu garde sur votre téléphone</h2>
+<table>
+<tr><th>Quoi</th><th>Qui peut le lire</th></tr>
+<tr><td>Votre nom de peintre (deux numéros dans les listes du jeu)</td><td>Vous seul, et les peintres de vos fresques (voir plus bas)</td></tr>
+<tr><td>Vos fresques : leur code, et pour chacune une clé secrète tirée au hasard qui prouve au serveur que c'est bien vous</td><td>Vous seul</td></tr>
+<tr><td>Les lieux achetés (le Musée, la Plage), le réglage du son et celui des rappels</td><td>Vous seul</td></tr>
+</table>
+<p>La clé secrète ne vient d'aucun identifiant de votre téléphone, de votre compte Apple ou Google, ni de la publicité. Effacer le jeu efface tout cela du téléphone.</p>
+<p>Les rappels, si vous les allumez, sont programmés par le téléphone lui-même : rien ne part vers notre serveur.</p>
+
+<h2>Ce qui va sur notre serveur</h2>
+<table>
+<tr><th>Quoi</th><th>Pourquoi</th><th>Qui le voit</th></tr>
+<tr><td>Pour chaque fresque : son code, son lieu, son nombre de places</td><td>Faire exister la fresque</td><td>Ses peintres</td></tr>
+<tr><td>Pour chaque peintre d'une fresque : son nom de peintre (deux numéros) et l'empreinte de sa clé secrète (pas la clé elle-même)</td><td>Montrer qui peint, reconnaître le peintre</td><td>Les peintres de cette fresque (le nom seulement)</td></tr>
+<tr><td>Les points peints : la case, la couleur, le jour et le peintre</td><td>Le dessin commun, 20 points par jour et par peintre</td><td>Les peintres de cette fresque</td></tr>
+<tr><td>Les signalements : la zone signalée, le jour, le peintre qui signale</td><td>Retirer vite un dessin choquant</td><td>L'éditeur (Chouette Games) et l'organisateur de la fresque</td></tr>
+<tr><td>Pour chaque peintre d'une fresque : le jour où il est arrivé et le dernier jour où il a peint</td><td>Compter, sans nom, combien de peintres arrivent, peignent et reviennent chaque jour (des nombres seulement, jamais qui)</td><td>L'éditeur (les nombres seulement)</td></tr>
+<tr><td>Le numéro de transaction d'un achat qui agrandit une fresque</td><td>Vérifier l'achat auprès d'Apple ou de Google, et qu'il ne serve qu'une fois</td><td>L'éditeur</td></tr>
+</table>
+<p>Aucun nom, aucune adresse, aucun contact, aucune position, aucun modèle de téléphone, aucune adresse IP ne sont enregistrés dans nos tables.</p>
+<p><b>Où</b> : chez Cloudflare (Cloudflare, Inc., États-Unis), qui héberge le serveur. Chaque fresque est gardée dans un centre de données de Cloudflare choisi près de la personne qui l'a créée : il peut se trouver hors de l'Union européenne. Comme tout hébergeur web, Cloudflare reçoit l'adresse IP de chaque connexion pour faire passer la demande et protéger le service. Cloudflare agit comme sous-traitant, selon son contrat de traitement des données (version 6.4 du 3 avril 2026, intégré à son contrat de service) : mesures de sécurité, aide pour vos demandes, et, pour ce qui sort de l'Union européenne, les clauses contractuelles types de la Commission européenne et le cadre de protection des données UE–États-Unis, dont Cloudflare se déclare membre.</p>
+<p><b>Combien de temps</b> : une fresque privée dure tant que son organisateur ne la supprime pas. Quand un peintre la quitte, ses points partent avec lui. Quand elle est supprimée, ses peintres, ses points et ses signalements sont effacés. Les numéros de transaction sont gardés tant que le jeu existe, sans lien avec votre nom.</p>
+<p><b>Pourquoi, au sens du RGPD</b> : pour vous rendre le service que vous demandez (peindre ensemble), et par l'intérêt légitime de l'éditeur à protéger les joueurs des dessins choquants.</p>
+
+<h2>Les achats dans l'application</h2>
+<p>Ils passent par Apple ou par Google, qui les encaissent : nous ne recevons ni votre nom, ni vos coordonnées, ni aucune donnée de paiement.</p>
+
+<h2>Les invitations</h2>
+<p>Pour inviter, le jeu ouvre votre messagerie (WhatsApp, LINE ou SMS) avec un message prêt, que vous choisissez d'envoyer ou non. Le jeu ne lit pas vos contacts. Le lien d'invitation mène à une page du site du studio qui ne dépose aucun cookie, ne mesure rien et n'envoie pas le code de la fresque au site (il reste après le « # » du lien).</p>
+
+<h2>La vidéo du film</h2>
+<p>Quand vous touchez « Partager » à la fin du film, la vidéo se fabrique sur votre téléphone : elle ne passe pas par notre serveur et ne montre jamais le code de la fresque. Elle part là où vous la choisissez dans la feuille de partage de votre téléphone ; « Enregistrer la vidéo » l'ajoute à vos photos, sans que le jeu lise vos photos.</p>
+
+<h2>Signaler, bloquer, effacer</h2>
+<p>Chaque peintre peut signaler une zone. L'organisateur peut effacer une zone, ou bloquer un peintre et effacer tous ses points. L'éditeur lit les signalements chaque jour et peut faire de même dans toutes les fresques.</p>
+
+<h2>Vos droits</h2>
+<p>Le RGPD vous donne un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité sur vos données personnelles.</p>
+<p><b>Tout effacer</b> : dans le jeu, écran du nom de peintre → « Effacer toutes mes données ». Le jeu quitte chacune de vos fresques (vos points partent avec vous) ou supprime celles que vous organisez, puis le téléphone oublie tout.</p>
+<p>Vous pouvez aussi nous écrire à <a href="mailto:leschouettesgames@gmail.com">leschouettesgames@gmail.com</a> ; nous répondons sous 5 jours ouvrés. Vous avez également le droit d'introduire une réclamation auprès de la CNIL.</p>
+
+<h2>Enfants</h2>
+<p>Pixelville ne demande ni âge, ni nom, ni contact, et ne laisse écrire aucun texte. Les fresques privées ne sont visibles que par les personnes qui en ont reçu le code.</p>
+
+<h2>Modifications</h2>
+<p>Toute modification de cette politique sera publiée sur cette page, avec sa date. Un changement de ce que le jeu transmet serait annoncé dans le jeu avant d'entrer en vigueur.</p>
+
+<h2>Contact</h2>
+<p>Chouette Games, nom commercial de David Scalisi EI (entrepreneur individuel), SIREN 133 147 207, RCS Créteil<br>
+110 rue de Paris, 94220 Charenton-le-Pont, France<br>
+<a href="mailto:leschouettesgames@gmail.com">leschouettesgames@gmail.com</a></p>
+</article></main>
+<footer>© 2026 Chouette Games · <a href="privacy.html">English</a></footer>
+</body>
+</html>
