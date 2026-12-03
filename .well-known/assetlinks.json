@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.chouettegames.pixelville",
+      "sha256_cert_fingerprints": [
+        "17:AB:3F:9A:D4:C7:2E:0D:C7:D0:79:AA:3E:99:F0:37:69:E6:81:96:09:DC:B1:0C:24:E9:E7:52:EB:9B:2B:B3",
+        "0F:3B:9A:17:39:35:4C:70:FD:7B:A9:30:5F:95:7A:BA:CF:68:78:2A:B9:8E:D3:20:3D:46:A0:B6:74:23:DC:D5"
+      ]
+    }
+  }
+]
